@@ -1,135 +1,32 @@
-# Kesiena Micah Irikefe
+<img src="https://avatars.githubusercontent.com/u/237558725?v=4" width="120" align="right" alt="0xfirewalldev avatar" />
 
-**Full-stack developer and application security engineer. I build Next.js/TypeScript systems with enforced authorization boundaries, then break them the way an attacker would.**
+# Kesiena Micah Irikefe · `0xfirewalldev`
 
-<p align="left">
-  <a href="https://irikefekesiena.vercel.app"><b>Portfolio</b></a> •
-  <a href="https://irikefekesiena.vercel.app/contact"><b>Contact</b></a> •
-  <a href="https://x.com/DevTech_Coder23"><b>X</b></a> •
-  <a href="https://github.com/0xfirewalldev?tab=repositories"><b>All repositories</b></a>
-</p>
+**Full-stack engineer and application security practitioner.** I build type-safe web and mobile systems with enforced authorization boundaries, then attack them.
 
-> **Availability:** <!-- TODO: pick one and delete the rest -->
-> Open to freelance full-stack builds, security-focused code reviews, and scoped web/API penetration tests (written authorization required).
-> Also considering full-time roles in AppSec / full-stack. Reach me through the [contact](https://irikefekesiena.vercel.app/contact).
+**Open to:** Full-stack and Product Security Engineering roles
+
+[Portfolio](https://irikefekesiena.vercel.app) · [X](https://x.com/DevTech_Coder23)
 
 ---
 
-## Focus
+## Security engineering
 
-- **Authorization correctness:** object-level access control (IDOR/BOLA), RBAC, server-side enforcement on every mutation.
-- **Session and auth security:** OAuth 2.0 + PKCE, signed session cookies, rotation, expiry, revocation.
-- **Hardened upload and input pipelines:** magic-byte validation, size/type allowlists, rate limiting, strict CSP.
-- **Vulnerability analysis:** logic-flaw review, CVSS scoring, triage workflows.
+- **Authn/session:** OAuth 2.0 + PKCE, HMAC-SHA256 signed cookies
+- **Authz:** RBAC, IDOR-safe Server Actions (ownership verified server-side on every mutation)
+- **Data layer:** PostgreSQL RLS with CI regression gates on policy diffs
+- **Uploads:** magic-byte validation, not extension or MIME trust
+- **Offensive:** Burp Suite, OWASP ZAP, ffuf, nmap, under authorization only
 
----
+## Featured projects
 
-## Featured Projects
-
-### [Vertex Canvas](https://github.com/0xfirewalldev/KanbanTool)
-Real-time kanban workspace with notifications, team management, and file storage.
-
-<!-- TODO: add screenshot/GIF + live demo link -->
-<!-- ![Vertex Canvas](./docs/vertex-demo.gif) -->
-[Live demo](https://vertexcanvas.vercel.app/) · [Threat model](https://github.com/0xfirewalldev/KanbanTool/blob/main/docs/threat-model.md) · [SECURITY.md](https://github.com/0xfirewalldev/KanbanTool/blob/main/SECURITY.md)
-
-[![CodeQL](https://github.com/0xfirewalldev/KanbanTool/actions/workflows/codeql.yml/badge.svg)](https://github.com/0xfirewalldev/KanbanTool/actions/workflows/codeql.yml)
-[![CI](https://github.com/0xfirewalldev/KanbanTool/actions/workflows/ci.yml/badge.svg)](https://github.com/0xfirewalldev/KanbanTool/actions/workflows/ci.yml)
-
-**Security controls (each links to the implementation):**
-
-| Control | Implementation | Evidence |
+| Project | What it demonstrates | Stack |
 |---|---|---|
-| Authentication | Supabase Auth; Google/GitHub via OAuth 2.0 + PKCE (S256) | [`lib/auth/oauth.ts`](https://github.com/0xfirewalldev/KanbanTool/blob/main/lib/auth/oauth.ts) |
-| Sessions | HMAC-SHA256 signed cookies, Edge-verifiable. Expiry/revocation limits documented in the threat model | [`lib/auth/session.ts`](https://github.com/0xfirewalldev/KanbanTool/blob/main/lib/auth/session.ts) |
-| Authorization (IDOR/BOLA) | Resource → project → team membership check on every task/project server action | [`app/actions/tasks.ts`](https://github.com/0xfirewalldev/KanbanTool/blob/main/app/actions/tasks.ts) · authz regression tests <!-- TODO link --> |
-| File uploads | Extension allowlist, magic-byte validation, 20 MB cap, per-user object path | [`app/api/upload/route.ts`](https://github.com/0xfirewalldev/KanbanTool/blob/main/app/api/upload/route.ts) |
-| Rate limiting | Redis (`ioredis`) → PostgreSQL atomic upsert → in-memory fallback, per-IP on auth actions | [`lib/auth/rate-limit.ts`](https://github.com/0xfirewalldev/KanbanTool/blob/main/lib/auth/rate-limit.ts) |
-| Security headers | HSTS, `X-Frame-Options: DENY`, `nosniff`, Referrer-Policy, CSP (nonce-based CSP on the roadmap) | [`next.config.ts`](https://github.com/0xfirewalldev/KanbanTool/blob/main/next.config.ts) |
-
-`nextjs` `typescript` `prisma` `postgresql` `supabase` `tailwindcss` `oauth-pkce` `idor-protection`
-
----
-
-### [VulnTrack Lite](https://github.com/0xfirewalldev/VulnTrack-Lite)
-Vulnerability management and analysis engine: track, filter, and score findings across software ecosystems.
-
-<!-- TODO: add screenshot + live demo link -->
-[Live demo](#) · [SECURITY.md](https://github.com/0xfirewalldev/VulnTrack-Lite/blob/main/SECURITY.md)
-
-[![CodeQL](https://github.com/0xfirewalldev/VulnTrack-Lite/actions/workflows/codeql.yml/badge.svg)](https://github.com/0xfirewalldev/VulnTrack-Lite/actions/workflows/codeql.yml)
-
-- CVSS score (0.0–10.0) and severity stored per CVE; severity is currently entered, not derived from the score
-- Pydantic-validated API, parameterized SQLite queries, HTML-escaped rendering. Local single-user tool: see the threat model before exposing it
-- Modular SQLite layer
-- **Roadmap:** NVD ingestion, CISA KEV flagging, EPSS-based prioritization <!-- move to "Shipped" as implemented -->
-
-`python` `fastapi` `sqlite` `cvss` `vulnerability-management`
-
----
-
-## Security Work
-
-<!-- TODO: replace with real, sanitized entries. Remove any row you can't back up. -->
-
-| Type | Item | Link |
-|---|---|---|
-| Writeup | <!-- sanitized pentest / code-review / lab writeup --> | [link](#) |
-| Platform | <!-- HTB / TryHackMe / PortSwigger Academy profile + progress --> | [link](#) |
-| Recognition | <!-- CVE / bounty / hall-of-fame, if any --> | [link](#) |
-| Certifications | <!-- list or "in progress: X" --> | |
-
-**Tooling:** <!-- keep only what you actually use --> Burp Suite · OWASP ZAP · nmap · ffuf · sqlmap · Wireshark · Bash · Python
-
-**Ethics:** testing is limited to systems I own, lab environments, and targets under written authorization.
-
----
-
-## Client Work
-
-### [E&A Atelier](https://eaatelier.vercel.app/): luxury artisanal e-commerce storefront
-Dynamic catalog, responsive cart, editorial layout.
-
-- **Outcomes:** Lighthouse <!-- TODO: Perf/A11y/SEO/BP scores --> · <!-- TODO: load-time or feature results -->
-- **Testimonial:** <!-- TODO: quote + attribution, or remove -->
-- [Live site](https://eaatelier.vercel.app/) · [Repository](https://github.com/0xfirewalldev/E-A_Atelier)
-- `nextjs` `react` `typescript` `tailwindcss`
-
-<!-- TODO: add a second project, or keep heading as "Selected Client Work" -->
-
----
+| [**Vertex Canvas**](https://github.com/0xfirewalldev/KanbanTool) | Real-time collaborative kanban. Custom OAuth/PKCE, signed sessions, IDOR-hardened actions. Controls documented in [`SECURITY.md`](https://github.com/0xfirewalldev/KanbanTool/blob/main/SECURITY.md). | Next.js, TypeScript, Prisma, Supabase |
+| [**Clone**](https://github.com/0xfirewalldev/Clone) | Short-video social app (feeds, stories, DMs, push). CI fails on unreviewed RLS policy changes. | Expo, React Native, Supabase |
+| [**E&A Atelier**](https://github.com/0xfirewalldev/E-A_Atelier) · [live](https://eaatelier.vercel.app) | Production storefront for a fashion brand. Checkout flow, asset optimization. | Next.js, Tailwind |
+| [**Doctor Appointment Service**](https://github.com/0xfirewalldev/DoctorAppointmentService_Backend) | Role-segregated scheduling API, transactional booking locks, containerized deploy. | Spring Boot, PostgreSQL, Railway |
 
 ## Stack
 
-| Area | Tools |
-|---|---|
-| Frontend | Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion, GSAP, dnd-kit |
-| Mobile | React Native, Expo |
-| Backend | Next.js server actions/route handlers, Hono, FastAPI, BullMQ |
-| Data | PostgreSQL, Prisma, Drizzle ORM, Supabase, SQLite |
-| Auth & Security | OAuth 2.0/PKCE, session hardening, RBAC, CSP, rate limiting |
-
----
-
-## Currently
-
-<!-- TODO: update monthly -->
-- **Building: Clone[ An Instagram/Twitter Style Clone]** 
-- **Researching: COMPTIA A** 
-- **Learning: Docker Desktop** 
-
----
-
-## How I Use AI
-
-AI tools accelerate prototyping and debugging. All generated code is reviewed by hand, checked against OWASP ASVS, and covered by tests before it ships.
-
----
-
-## Collaboration
-
-Interested in: full-stack apps with complex authorization or real-time needs; API security research and vulnerability tooling; security reviews of open-source React/Next.js and Python projects. Use the [contact form](https://irikefekesiena.vercel.app/contact).
-
-<p align="center">
-  <i>© 2026 Kesiena Micah Irikefe</i>
-</p>
+`TypeScript` `Next.js` `React Native` `Node.js` `Hono` `FastAPI` `Spring Boot` `PostgreSQL` `Prisma` `Drizzle` `Docker` `GitHub Actions` `Linux`
