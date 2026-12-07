@@ -1,52 +1,73 @@
-<img src="https://avatars.githubusercontent.com/u/237558725?v=4" width="120" align="right" alt="0xfirewalldev avatar" />
+<img src="https://avatars.githubusercontent.com/u/237558725?v=4" width="115" align="right" alt="0xfirewalldev avatar" />
 
 # Kesiena Micah Irikefe · `0xfirewalldev`
 
-**Full-stack engineer and application security practitioner.** I build type-safe web and mobile systems with enforced authorization boundaries, then attack them.
+**Full-Stack & Product Security Engineer.**  
+I build type-safe web and mobile systems with enforced server-side authorization boundaries—then break them to prove the controls hold.
 
-**Open to:** Full-stack and Product Security Engineering roles
+[![Portfolio](https://img.shields.io/badge/Portfolio-irikefekesiena.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white)](https://irikefekesiena.vercel.app)
+[![Engineering Blog](https://img.shields.io/badge/Blog-zero--js--blog.vercel.app-111827?style=flat-square&logo=astro&logoColor=white)](https://zero-js-blog.vercel.app)
+[![X](https://img.shields.io/badge/@DevTech__Coder23-111827?style=flat-square&logo=x&logoColor=white)](https://x.com/DevTech_Coder23)
+[![Email](https://img.shields.io/badge/micahkesiena@gmail.com-111827?style=flat-square&logo=gmail&logoColor=white)](mailto:micahkesiena@gmail.com)
 
-[Portfolio](https://irikefekesiena.vercel.app) · [X](https://x.com/DevTech_Coder23) · [Email](mailto:micahkesiena@gmail.com)
+> **Status:** Open to Full-Stack and Product Security Engineering roles (remote or relocation).
 
 ---
 
-## Currently building
+### Currently Building: [LeakLens](https://github.com/0xfirewalldev/leaklens)
 
-### [LeakLens](https://github.com/0xfirewalldev/leaklens) — find the secret before it ships
+*Find the secret before it ships — zero-upload secret scanner with 37 detectors, entropy scoring, a local browser playground, a zero-dependency CLI, and a CI gate.*
 
-A zero-upload secret scanner: **37 detectors**, a browser playground that never sends your code anywhere, a zero-dependency CLI, and a GitHub Action that fails the build on a leaked key.
-
-[![CI](https://github.com/0xfirewalldev/leaklens/actions/workflows/ci.yml/badge.svg)](https://github.com/0xfirewalldev/leaklens/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-c9f75a.svg)](https://github.com/0xfirewalldev/leaklens/blob/main/LICENSE)
+[![CI](https://github.com/0xfirewalldev/leaklens/actions/workflows/ci.yml/badge.svg)](https://github.com/0xfirewalldev/leaklens/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-c9f75a.svg?style=flat-square)](https://github.com/0xfirewalldev/leaklens/blob/main/LICENSE)
 
 ```bash
-npm install && npm run dev     # playground, scans locally
-node dist-cli/leaklens.js . --fail-on=high   # CI gate
+npm install && npm run dev                   # Local browser playground (zero network egress)
+node dist-cli/leaklens.js . --fail-on=high   # Drop-in CI gate
 ```
 
-Most leaks are boring: a staging `.env` in a commit, a webhook URL in a README, a service-role key pasted into a ticket. LeakLens makes that check free, offline and fast, and every detector is ~10 lines — so it is also the easiest way in as a contributor.
-
-## Security engineering
-
-- **Authn/session:** OAuth 2.0 + PKCE, HMAC-SHA256 signed cookies
-- **Authz:** RBAC, IDOR-safe server actions (ownership verified server-side on every mutation)
-- **Data layer:** PostgreSQL RLS with CI regression gates on policy diffs
-- **Uploads:** magic-byte validation, not extension or MIME trust
-- **Offensive:** Burp Suite, OWASP ZAP, ffuf, nmap — under authorization only
-
-## Featured projects
-
-| Project | What it demonstrates | Stack |
-|---|---|---|
-| [**LeakLens**](https://github.com/0xfirewalldev/leaklens) | Secret scanning engine shared by a browser playground, a CLI and a GitHub Action. 37 detectors, entropy scoring, redacted reports, zero upload. | TypeScript, React, Vite, Vitest |
-| [**Vertex Canvas**](https://github.com/0xfirewalldev/KanbanTool) · [live](https://vertexcanvas.vercel.app) | Real-time collaborative kanban. Custom OAuth/PKCE, signed sessions, IDOR-hardened actions. Controls documented in [`SECURITY.md`](https://github.com/0xfirewalldev/KanbanTool/blob/main/SECURITY.md). | Next.js, TypeScript, Prisma, Supabase |
-| [**Clone**](https://github.com/0xfirewalldev/Clone) | Short-video social app (feeds, stories, DMs, push). CI fails on unreviewed RLS policy changes. | Expo, React Native, Supabase |
-| [**E&A Atelier**](https://github.com/0xfirewalldev/E-A_Atelier) · [live](https://eaatelier.vercel.app) | Production storefront for a fashion brand. Checkout flow, asset optimization. | Next.js, Tailwind |
-| [**Doctor Appointment Service**](https://github.com/0xfirewalldev/DoctorAppointmentService_Backend) | Role-segregated scheduling API, transactional booking locks, containerized deploy. | Spring Boot, PostgreSQL, Railway |
-
-## Stack
-
-`TypeScript` `Next.js` `React` `React Native` `Expo` `Node.js` `Hono` `FastAPI` `Python` `Spring Boot` `PostgreSQL` `Prisma` `Drizzle` `Supabase` `Tailwind` `Vite` `Vitest` `Docker` `GitHub Actions` `Linux`
+Most leaks aren't sophisticated: a staging `.env` committed at 2 AM, a webhook URL in a `README`, or a service-role key pasted into an issue. Every detector in LeakLens is ~10 lines of TypeScript—making it fast, auditable, and easy to extend.
 
 ---
 
-<sub>Building small, sharp, security-minded tools in public. Fork it, break it, open an issue.</sub>
+### Security Engineering & Threat Modeling
+
+- **Authentication & Sessions:** OAuth 2.0 + PKCE flows, `HMAC-SHA256` signed HTTP-only cookies, strict token rotation, and anti-CSRF posture.
+- **Authorization Architecture:** Fine-grained RBAC and IDOR-resistant server actions—ownership and tenant boundaries verified server-side on every mutation.
+- **Data Layer Isolation:** PostgreSQL Row-Level Security (RLS) paired with automated CI policy-diff gates to block unreviewed schema/policy drift.
+- **Execution & Input Hardening:** Magic-byte file validation (zero reliance on extensions or `Content-Type` headers), strict CSPs, rate limiting, and fail-closed execution guards.
+- **Offensive Validation:** Scoped web/API assessments and logic-flaw testing using Burp Suite, OWASP ZAP, `ffuf`, `sqlmap`, and `nmap` *(strictly under written authorization)*.
+
+---
+
+### Selected Systems & Products
+
+| Project | Engineering & Security Highlights | Stack |
+| :--- | :--- | :--- |
+| [**Cordon**](https://github.com/0xfirewalldev/Cordon) | Fail-closed, scope-enforced security engagement platform. Two-person SHA-256 scope approval, DNS rebinding mitigation via IP pinning, hash-chained tamper-evident audit logs, and Linux network namespace + `iptables` isolation. | TypeScript, Node.js, Linux NetNS |
+| [**LeakLens**](https://github.com/0xfirewalldev/leaklens) | Shared secret-scanning engine powering a zero-egress web playground, CLI, and GitHub Action. 37 deterministic + entropy detectors with redacted reporting. | TypeScript, React, Vite, Vitest |
+| [**Vertex Canvas**](https://github.com/0xfirewalldev/KanbanTool) · [Live](https://vertexcanvas.vercel.app) | Real-time collaborative Kanban workspace with custom OAuth 2.0/PKCE, HMAC-signed sessions, and IDOR-hardened mutations documented in [`SECURITY.md`](https://github.com/0xfirewalldev/KanbanTool/blob/main/SECURITY.md). | Next.js, TypeScript, Prisma, PostgreSQL |
+| [**Clone**](https://github.com/0xfirewalldev/Clone) | Short-video social mobile app (feeds, stories, DMs, push notifications) with CI-enforced RLS policy snapshot diffing and semantic access assertions. | Expo, React Native, Supabase |
+| [**E&A Atelier**](https://github.com/0xfirewalldev/E-A_Atelier) · [Live](https://eaatelier.vercel.app) | Production e-commerce storefront for an artisanal fashion brand with optimized media delivery and hardened checkout state transitions. | Next.js, TypeScript, Tailwind CSS |
+| [**Doctor Appointment API**](https://github.com/0xfirewalldev/DoctorAppointmentService_Backend) | Role-segregated healthcare scheduling backend with transactional booking locks and containerized deployment. | Java, Spring Boot, PostgreSQL |
+
+---
+
+### Technical Writing
+
+- **[Designing Fail-Closed Scope Guards in Cordon](https://zero-js-blog.vercel.app)** — Enforcing cryptographic scope approval, DNS rebinding defense, and kernel-level network isolation for automated security tooling.
+
+---
+
+### Core Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Languages** | `TypeScript` · `JavaScript` · `Python` · `Java` · `SQL` · `Bash` |
+| **Frontend & Mobile** | `Next.js` · `React` · `Astro` · `React Native` · `Expo` · `Tailwind CSS` |
+| **Backend & Data** | `Node.js` · `Hono` · `FastAPI` · `Spring Boot` · `PostgreSQL` · `Prisma` · `Drizzle` · `Redis` · `Supabase` |
+| **Infra & Tooling** | `Docker` · `Linux (Fedora/Kali)` · `GitHub Actions` · `Vitest` · `Vite` |
+
+---
+
+<sub>Building small, sharp, security-minded systems in public. Fork it, break it, open an issue.</sub>
