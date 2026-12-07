@@ -7,7 +7,7 @@ I build type-safe web and mobile systems with enforced server-side authorization
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-irikefekesiena.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white)](https://irikefekesiena.vercel.app)
 [![Engineering Blog](https://img.shields.io/badge/Blog-zero--js--blog.vercel.app-111827?style=flat-square&logo=astro&logoColor=white)](https://zero-js-blog.vercel.app)
-[![X](https://img.shields.io/badge/@DevTech__Coder23-111827?style=flat-square&logo=x&logoColor=white)](https://x.com/DevTech_Coder23)
+[![X](https://img.shields.io/badge/@DevTech__Coder23-111827?style=flat-square&logo=x&logoColor=white)](https://x.com/fullstackmicah)
 [![Email](https://img.shields.io/badge/micahkesiena@gmail.com-111827?style=flat-square&logo=gmail&logoColor=white)](mailto:micahkesiena@gmail.com)
 
 > **Status:** Open to Full-Stack and Product Security Engineering roles (remote or relocation).
