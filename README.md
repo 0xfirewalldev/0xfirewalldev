@@ -7,7 +7,7 @@ I build type-safe web and mobile systems with enforced server-side authorization
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-irikefekesiena.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white)](https://irikefekesiena.vercel.app)
 [![Engineering Blog](https://img.shields.io/badge/Blog-zero--js--blog.vercel.app-111827?style=flat-square&logo=astro&logoColor=white)](https://zero-js-blog.vercel.app)
-[![X](https://img.shields.io/badge/@DevTech__Coder23-111827?style=flat-square&logo=x&logoColor=white)](https://x.com/fullstackmicah)
+[![X](https://img.shields.io/badge/@fullstackmicah-111827?style=flat-square&logo=x&logoColor=white)](https://x.com/fullstackmicah)
 [![Email](https://img.shields.io/badge/micahkesiena@gmail.com-111827?style=flat-square&logo=gmail&logoColor=white)](mailto:micahkesiena@gmail.com)
 
 > **Status:** Open to Full-Stack and Product Security Engineering roles (remote or relocation).
@@ -46,10 +46,10 @@ Most leaks aren't sophisticated: a staging `.env` committed at 2 AM, a webhook U
 | :--- | :--- | :--- |
 | [**Cordon**](https://github.com/0xfirewalldev/Cordon) | Fail-closed, scope-enforced security engagement platform. Two-person SHA-256 scope approval, DNS rebinding mitigation via IP pinning, hash-chained tamper-evident audit logs, and Linux network namespace + `iptables` isolation. | TypeScript, Node.js, Linux NetNS |
 | [**LeakLens**](https://github.com/0xfirewalldev/leaklens) | Shared secret-scanning engine powering a zero-egress web playground, CLI, and GitHub Action. 37 deterministic + entropy detectors with redacted reporting. | TypeScript, React, Vite, Vitest |
-| [**Vertex Canvas**](https://github.com/0xfirewalldev/KanbanTool) · [Live](https://vertexcanvas.vercel.app) | Real-time collaborative Kanban workspace with custom OAuth 2.0/PKCE, HMAC-signed sessions, and IDOR-hardened mutations documented in [`SECURITY.md`](https://github.com/0xfirewalldev/KanbanTool/blob/main/SECURITY.md). | Next.js, TypeScript, Prisma, PostgreSQL |
+| [**Vertex Canvas**](https://github.com/0xfirewalldev/VertexCanvas) · [Live](https://vertexcanvas.vercel.app) | Real-time collaborative Kanban workspace with custom OAuth 2.0/PKCE, HMAC-signed sessions, and IDOR-hardened mutations documented in [`SECURITY.md`](https://github.com/0xfirewalldev/VertexCanvas/blob/main/SECURITY.md). | Next.js, TypeScript, Prisma, PostgreSQL |
 | [**Clone**](https://github.com/0xfirewalldev/Clone) | Short-video social mobile app (feeds, stories, DMs, push notifications) with CI-enforced RLS policy snapshot diffing and semantic access assertions. | Expo, React Native, Supabase |
 | [**E&A Atelier**](https://github.com/0xfirewalldev/E-A_Atelier) · [Live](https://eaatelier.vercel.app) | Production e-commerce storefront for an artisanal fashion brand with optimized media delivery and hardened checkout state transitions. | Next.js, TypeScript, Tailwind CSS |
-| [**Doctor Appointment API**](https://github.com/0xfirewalldev/DoctorAppointmentService_Backend) | Role-segregated healthcare scheduling backend with transactional booking locks and containerized deployment. | Java, Spring Boot, PostgreSQL |
+| [**Doctor Appointment API**](https://github.com/0xfirewalldev/DoctorAppointmentService_Backend) · [Live frontend](https://doctor-appointment-service-frontend.vercel.app) | Role-segregated healthcare scheduling backend with transactional booking locks and containerized deployment. | Java, Spring Boot, PostgreSQL |
 
 ---
 
