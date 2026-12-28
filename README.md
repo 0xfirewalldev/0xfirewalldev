@@ -21,6 +21,10 @@ I build type-safe web and mobile systems with enforced server-side authorization
 [![CI](https://github.com/0xfirewalldev/leaklens/actions/workflows/ci.yml/badge.svg)](https://github.com/0xfirewalldev/leaklens/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c9f75a.svg?style=flat-square)](https://github.com/0xfirewalldev/leaklens/blob/main/LICENSE)
 
+![LeakLens CLI scanning samples/leaky.env and reporting 4 findings](assets/leaklens-cli-demo.svg)
+
+*Real output from the LeakLens CLI on its sample file: secrets are masked, findings are ranked, and the scan exits 1 as a CI gate.*
+
 ```bash
 npm install && npm run dev                   # Local browser playground (zero network egress)
 node dist-cli/leaklens.js . --fail-on=high   # Drop-in CI gate
