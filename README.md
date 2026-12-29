@@ -62,6 +62,7 @@ A GitHub Action that catches leaked secrets in pull requests. It scans only the 
 - [Cordon: A Fail-Closed Guardrail for Authorized Security Tooling](https://zero-js-blog.vercel.app/blog/cordon-fail-closed-scope-guard/)
 - [LeakLens: A Secret Scanner That Never Uploads Your Secrets](https://zero-js-blog.vercel.app/blog/leaklens-zero-upload-secret-scanner/)
 - [Reviewing My Own Kanban Tool: What Was Broken and What I Fixed](https://zero-js-blog.vercel.app/blog/kanbantool-review-and-improvements/)
+- [secret-check: Catching Leaked Secrets Before the Pull Request Merges](https://zero-js-blog.vercel.app/blog/secret-check-catch-leaks-in-pull-requests/)
 
 ## Stack
 
